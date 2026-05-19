@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabourConnect – Find Skilled Workers</title>
+  <link rel="stylesheet" href="web.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+  <div class="logo">
+    <span class="logo-icon"><i class="fas fa-helmet-safety"></i></span>
+    <span>Labour<strong>Connect</strong></span>
+  </div>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <a href="home.html" class="btn-outline">Login</a>
+    <a href="reg.html" class="btn-primary">Register</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobileMenu()">Home</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="home.html" class="btn-primary" style="text-align:center;margin-top:10px;display:block;">Login</a>
+  <a href="reg.html" class="btn-outline" style="text-align:center;margin-top:8px;display:block;">Register</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Fast &amp; Trusted Hiring Platform</div>
+    <h1>Connect with <span class="highlight">Skilled Workers</span> Near You</h1>
+    <p>LabourConnect bridges the gap between skilled daily-wage workers and employers. Post jobs, find work, get hired — all in one place.</p>
+    <div class="hero-cta">
+      <a href="reg.html" class="btn-primary btn-lg">Get Started Free <i class="fas fa-arrow-right"></i></a>
+      <a href="#about" class="btn-ghost btn-lg">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2,400+</strong><span>Workers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>850+</strong><span>Employers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>12,000+</strong><span>Jobs Done</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card card-float">
+      <div class="hc-avatar"><i class="fas fa-hard-hat"></i></div>
+      <div class="hc-info">
+        <strong>Rajan Kumar</strong>
+        <span>Electrician · Chennai</span>
+        <div class="hc-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.5
+        </div>
+      </div>
+      <span class="hc-badge available">Available</span>
+    </div>
+    <div class="hero-card card-float card-float-2">
+      <div class="hc-avatar employer"><i class="fas fa-building"></i></div>
+      <div class="hc-info">
+        <strong>Job Posted</strong>
+        <span>Plumber needed · Coimbatore</span>
+        <div class="hc-meta"><i class="fas fa-indian-rupee-sign"></i> 800/day &nbsp;·&nbsp; <span style="color:#f97316;">Urgent</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Built for India's <span class="highlight">Daily Workforce</span></h2>
+    <p class="section-sub">We understand the challenges faced by labourers and small contractors. LabourConnect makes hiring simple, transparent, and trustworthy.</p>
+    <div class="about-cards">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-search-location"></i></div>
+        <h3>Location-Based Search</h3>
+        <p>Find skilled workers or jobs in your area with precise location-based filters for better matches.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-id-badge"></i></div>
+        <h3>Verified Profiles</h3>
+        <p>All workers are verified with Aadhaar/ID proof before being listed. Employers get peace of mind.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-handshake-angle"></i></div>
+        <h3>Hassle-Free Hiring</h3>
+        <p>Send job requests, manage bookings, and communicate with workers directly through the platform.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Safe &amp; Secure</h3>
+        <p>Encrypted data, secure login, and rating-based accountability for all users on our platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+  <div class="services-inner container">
+    <div class="section-label light">What We Offer</div>
+    <h2 class="section-title light">Our <span class="highlight-light">Services</span></h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><i class="fas fa-plug"></i> Electrician</div>
+      <div class="skill-chip"><i class="fas fa-faucet"></i> Plumbing</div>
+      <div class="skill-chip"><i class="fas fa-hammer"></i> Carpentry</div>
+      <div class="skill-chip"><i class="fas fa-paint-roller"></i> Painting</div>
+      <div class="skill-chip"><i class="fas fa-broom"></i> Cleaning</div>
+      <div class="skill-chip"><i class="fas fa-truck"></i> Loading / Moving</div>
+      <div class="skill-chip"><i class="fas fa-fire-burner"></i> Welding</div>
+      <div class="skill-chip"><i class="fas fa-snowflake"></i> AC Repair</div>
+      <div class="skill-chip"><i class="fas fa-seedling"></i> Gardening</div>
+      <div class="skill-chip"><i class="fas fa-cubes"></i> Masonry</div>
+    </div>
+    <a href="reg.html" class="btn-primary btn-lg" style="margin-top:40px;display:inline-block;">
+      Post or Find a Job <i class="fas fa-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <div class="contact-inner container">
+    <div class="contact-info">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Have a question? <span class="highlight">Talk to us</span></h2>
+      <p>Whether you're a worker looking for work or an employer looking for help, we're here to assist you.</p>
+      <div class="contact-details">
+        <div class="contact-item"><i class="fas fa-envelope"></i><span>support@labourconnect.in</span></div>
+        <div class="contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+        <div class="contact-item"><i class="fas fa-location-dot"></i><span>Coimbatore, Tamil Nadu</span></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" action="contact.php" method="POST" novalidate>
+      <div class="form-group">
+        <label for="cName">Your Name</label>
+        <input type="text" id="cName" name="name" placeholder="e.g. Arjun Sharma" required>
+      </div>
+      <div class="form-group">
+        <label for="cEmail">Email Address</label>
+        <input type="email" id="cEmail" name="email" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-lg w-full">Send Message <i class="fas fa-paper-plane"></i></button>
+      <p id="contactMsg" class="form-feedback"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner container">
+    <div class="footer-logo"><i class="fas fa-helmet-safety"></i> Labour<strong>Connect</strong></div>
+    <p class="footer-sub">Empowering India's workforce, one job at a time.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="home.html">Login</a>
+      <a href="reg.html">Register</a>
+    </div>
+    <p class="footer-copy">© 2026 LabourConnect. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="web.js"></script>
+</body>
+</html>

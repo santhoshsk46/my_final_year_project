@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Labour Job Portal</title>
+    <link rel="stylesheet" href="admdas.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="logo">Labour<span>Admin</span></div>
+    <nav>
+        <a onclick="openSection('dashboard')" class="active">Dashboard</a>
+        <a onclick="openSection('labourers')">Labourers</a>
+        <a onclick="openSection('employees')">Employees</a>
+        <a onclick="openSection('jobs')">Job Approvals</a>
+        <a onclick="openSection('reports')">Reports</a>
+        <a onclick="openSection('accountControl')">Access User</a>
+    </nav>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+<!-- Dashboard -->
+<section id="dashboard" class="section show">
+    <h1>Dashboard Overview</h1>
+    <div class="stats">
+        <div class="stat-card"><h3>Total Labourers</h3><p id="totalLabourers">0</p></div>
+        <div class="stat-card"><h3>Total Employees</h3><p id="totalEmployees">0</p></div>
+        <div class="stat-card"><h3>Active Jobs</h3><p id="totalJobs">0</p></div>
+        <div class="stat-card"><h3>Total Payments</h3><p>₹2,40,000</p></div>
+    </div>
+</section>
+
+<!-- Labourers -->
+<section id="labourers" class="section">
+    <h1>Manage Labourers</h1>
+    <table>
+        <thead><tr><th>Name</th><th>Skill</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="labourList"></tbody>
+    </table>
+</section>
+
+<!-- Employees -->
+<section id="employees" class="section">
+    <h1>Manage Employees</h1>
+    <table>
+        <thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="employeeList"></tbody>
+    </table>
+</section>
+
+<!-- Jobs -->
+<section id="jobs" class="section">
+    <h1>Approve Job Posts</h1>
+    <table>
+        <thead><tr><th>Job</th><th>Employer</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="jobList"></tbody>
+    </table>
+</section>
+
+<!-- Reports -->
+<section id="reports" class="section">
+    <h1>User Reports &amp; Complaints</h1>
+    <table>
+        <thead><tr><th>Reported By</th><th>Against</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="reportList"></tbody>
+    </table>
+</section>
+
+<!-- Access User by ID — FIX: was incorrectly nested inside dashboard -->
+<section id="accountControl" class="section">
+    <h1>Access User by ID</h1>
+    <div class="control-box">
+        <select id="userType">
+            <option value="labourer">Labourer</option>
+            <option value="employee">Employee</option>
+        </select>
+        <input type="text" id="userIdInput" placeholder="e.g. LAB101 or EMP201">
+        <button class="btn btn-success" onclick="fetchUserById()">Access</button>
+    </div>
+    <div id="userDetails"></div>
+</section>
+
+</main>
+
+<script src="admdas.js"></script>
+</body>
+</html>

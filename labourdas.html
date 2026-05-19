@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Labour Dashboard</title>
+    <link rel="stylesheet" href="labourdas.css">
+</head>
+<body>
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Labour Panel</h2>
+        <button onclick="showPage('home')">Dashboard</button>
+        <button onclick="showPage('profile')">Profile</button>
+        <button onclick="showPage('jobs')">Jobs</button>
+        <button onclick="showPage('availability')">Availability</button>
+        <button onclick="showPage('workRequests')">Work Requests</button>
+        <button onclick="showPage('earnings')">Earnings</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- PAGE 1: DASHBOARD -->
+        <section id="home" class="page active">
+            <h1>Welcome 👋</h1>
+            <div class="cards">
+                <div class="card">Total Jobs<br><b id="jobCount">0</b></div>
+                <div class="card">Total Earnings<br>₹<b id="totalEarnings">0</b></div>
+                <div class="card">Available Days<br><b id="availCount">0</b></div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: PROFILE — FIX: was not properly closed, profile-page div was leaking -->
+        <section id="profile" class="page">
+            <div class="profile-page">
+
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-pic-box">
+                        <img id="profilePic" src="https://via.placeholder.com/140" alt="Profile">
+                        <label for="picUpload" class="pic-edit">Change</label>
+                        <input type="file" id="picUpload" accept="image/*" hidden>
+                    </div>
+                    <h3 id="profileName">Worker Name</h3>
+                    <span id="profileSkill">Skill</span>
+                    <p id="profileLocation">Location</p>
+                </div>
+
+                <!-- Profile Form -->
+                <div class="profile-form">
+                    <div class="tabs">
+                        <button class="tab active" onclick="openTab('basic')">Basic Info</button>
+                        <button class="tab" onclick="openTab('skill')">Skills &amp; Wage</button>
+                        <button class="tab" onclick="openTab('docs')">Documents</button>
+                    </div>
+
+                    <div id="basic" class="tab-content active">
+                        <input id="nameInput"     placeholder="Full Name">
+                        <input id="phoneInput"    placeholder="Phone Number">
+                        <input id="locationInput" placeholder="Location">
+                    </div>
+
+                    <div id="skill" class="tab-content">
+                        <select id="skillInput">
+                            <option>Electrician</option>
+                            <option>Plumber</option>
+                            <option>Mason</option>
+                            <option>Painter</option>
+                        </select>
+                        <input id="wageInput" type="number" placeholder="Daily Wage (₹)">
+                    </div>
+
+                    <div id="docs" class="tab-content">
+                        <label>ID Proof</label>
+                        <input type="file">
+                        <label>Address Proof</label>
+                        <input type="file">
+                    </div>
+
+                    <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PAGE 3: JOBS — FIX: was wrapped in extra div causing layout issues -->
+        <section id="jobs" class="page">
+            <h2>Available Jobs</h2>
+            <div class="jobs-page">
+                <div class="job-filters">
+                    <input type="text"    id="filterLocation" placeholder="Location">
+                    <select              id="filterJob">
+                        <option value="">All Jobs</option>
+                        <option value="electrician">Electrician</option>
+                        <option value="plumber">Plumber</option>
+                        <option value="mason">Mason</option>
+                    </select>
+                    <input type="number" id="filterWage" placeholder="Minimum Wage ₹">
+                    <input type="date"   id="filterDate">
+                    <button onclick="filterJobs()">Search</button>
+                </div>
+                <div id="jobList" class="job-list"></div>
+            </div>
+        </section>
+
+        <!-- PAGE 4: AVAILABILITY -->
+        <section id="availability" class="page">
+            <h1>Availability</h1>
+            <div class="availability-section">
+                <h2>Availability Calendar</h2>
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)">◀</button>
+                    <span id="monthYear"></span>
+                    <button onclick="changeMonth(1)">▶</button>
+                </div>
+                <div class="calendar-grid" id="calendar"></div>
+                <p class="calendar-note">Click a date to toggle Available / Unavailable</p>
+            </div>
+        </section>
+
+        <!-- PAGE 5: WORK REQUESTS -->
+        <section id="workRequests" class="page">
+            <h2 class="page-title">Work Requests</h2>
+            <div id="workRequestList" class="card-grid"></div>
+        </section>
+
+        <!-- PAGE 6: EARNINGS -->
+        <section id="earnings" class="page">
+            <div class="earnings-header">
+                <h1>Earnings</h1>
+                <p>Your income from accepted work</p>
+            </div>
+            <div class="earnings-overview">
+                <div class="overview-card"><span>Total Earnings</span><h2 id="totalEarnings">₹0</h2></div>
+                <div class="overview-card"><span>Completed Jobs</span><h2 id="totalJobs">0</h2></div>
+                <div class="overview-card"><span>Average Wage</span><h2 id="averageWage">₹0</h2></div>
+            </div>
+            <h3 class="section-title">Earnings History</h3>
+            <div id="earningsList" class="earnings-history"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="labourdas.js"></script>
+</body>
+</html>

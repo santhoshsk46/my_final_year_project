@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employer Dashboard</title>
+<link rel="stylesheet" href="empdas.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>Employer</h2>
+    <ul>
+        <li onclick="showSection('dashboard')">🏠 Dashboard</li>
+        <li onclick="showSection('postWork')">📝 Post Job</li>
+        <li onclick="showSection('jobs')">📋 My Jobs</li>
+        <li onclick="showSection('labourers')">👷 Labourers</li>
+    </ul>
+</aside>
+
+<main class="main">
+
+<section id="dashboard" class="section active">
+    <h1>Dashboard</h1>
+    <div class="stats">
+        <div class="card" id="jobCount">Jobs<br><strong>0</strong></div>
+        <div class="card" id="completedCount">Completed<br><strong>0</strong></div>
+    </div>
+</section>
+
+<section id="postWork" class="section">
+    <h1>Post Job</h1>
+    <form id="workForm">
+        <input id="jobTitle" placeholder="Job Title" required>
+        <textarea id="jobDesc" placeholder="Job Description"></textarea>
+        <div class="row">
+            <input id="jobBudget" type="number" placeholder="Budget ₹" required>
+            <input id="jobDate" type="date" required>
+        </div>
+        <select id="jobSkill">
+            <option>Mason</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Painter</option>
+        </select>
+        <button>Post Job</button>
+    </form>
+</section>
+
+<section id="jobs" class="section">
+    <h1>My Posted Jobs</h1>
+    <div id="jobList" class="labour-list"></div>
+</section>
+
+<section id="labourers" class="section">
+    <h1>Labourers</h1>
+    <div class="search-box">
+        <input id="skillFilter" placeholder="Skill">
+        <input id="locationFilter" placeholder="Location">
+        <input id="wageFilter" type="number" placeholder="Max Wage ₹">
+        <button onclick="clearFilters()">Clear</button>
+    </div>
+    <div id="labourList" class="labour-list"></div>
+</section>
+
+</main>
+
+<!-- Modal -->
+<div id="profileModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">×</span>
+        <div id="modalData"></div>
+    </div>
+</div>
+
+<script src="empdas.js"></script>
+</body>
+</html>
